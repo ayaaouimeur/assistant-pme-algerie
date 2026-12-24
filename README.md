@@ -67,8 +67,8 @@ Si le modèle est saturé, l'application essaie un modèle de secours, puis affi
 Il faut Python 3.11 ou plus récent. Au premier démarrage, l'application télécharge le modèle de recherche (environ 135 Mo).
 
 ```bash
-git clone https://github.com/ayaaouimeur/aide-decision-pme.git
-cd aide-decision-pme
+git clone https://github.com/ayaaouimeur/assistant-pme-algerie.git
+cd assistant-pme-algerie
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 # source .venv/bin/activate     # macOS et Linux
