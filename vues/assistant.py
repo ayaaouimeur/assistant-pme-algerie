@@ -13,7 +13,7 @@ from pme.controle import Ref
 from pme.corpus import load_sites
 from pme.llm import Gemini, LLMError, QuotaError
 from pme.text import keywords
-from vues.commun import VERSION, notice, passage_index, plain, search_engine, secret, source_lines, tidy
+from vues.commun import VERSION, notice, passage_index, plain, search_engine, secret, signature, source_lines, tidy
 
 log = logging.getLogger(__name__)
 MAX_MESSAGES = 40  # par visite, pour partager l'offre gratuite entre les visiteurs
@@ -206,6 +206,8 @@ with st.sidebar:
     if any(written(t) for t in turns):
         st.download_button("Télécharger la conversation", transcript(turns), "conversation-pme.txt", icon=":material/download:", width="stretch")
     st.caption(f"{notice()} Vos conversations disparaissent quand vous fermez la page.")
+    if turns or state.pending:  # sur l'accueil, la signature est en bas de la page
+        signature()
 
 count = sum(len(chat) for chat in state.chats)
 full = count >= MAX_MESSAGES
@@ -237,6 +239,7 @@ if not turns and not state.pending:
             "N'écrivez pas d'information personnelle : vos messages sont envoyés à Google Gemini, "
             "dont l'offre gratuite peut utiliser les textes reçus pour améliorer ses produits."
         )
+        signature()
 else:
     home.empty()
     typed = st.chat_input(hint, max_chars=600, disabled=full, key="message", submit_mode="stop")

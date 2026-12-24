@@ -7,7 +7,7 @@ import streamlit as st
 
 from pme.corpus import ROOT, consulted_on, load_passages, load_sites, load_sources
 from pme.outils import activites
-from vues.commun import REPO, plain
+from vues.commun import plain
 
 passages, sources = load_passages(), load_sources()
 official = sum(s.officiel for s in sources.values())
@@ -57,4 +57,3 @@ for source in sorted(sources.values(), key=lambda s: (not s.officiel, s.organism
 for name, items in groups.items():
     lines = [f"- [{plain(s.titre)}]({s.url})" + (f", page du {s.page:%d/%m/%Y}" if s.page else "") for s in items]
     st.markdown(f"**{plain(name)}**\n\n" + "\n".join(lines))
-st.markdown(f"Une erreur ou une règle qui a changé ? [Signalez-la sur GitHub]({REPO}/issues).")

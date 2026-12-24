@@ -21,6 +21,14 @@ def test_pages_open(app, page):
     assert not app.exception
 
 
+@pytest.mark.parametrize("page", ["vues/assistant.py", "vues/simulateurs.py", "vues/sources.py"])
+def test_pages_are_signed_once_without_code_links(app, page):
+    app.switch_page(page).run()
+    shown = [e.proto.body for e in app.get("html")] + [e.value for e in [*app.markdown, *app.caption]]
+    assert sum("Conçu par Aya Aouimeur" in text for text in shown) == 1
+    assert not any("github" in text.lower() for text in shown if "<style>" not in text)
+
+
 def test_without_key_the_app_still_helps(app):
     app.chat_input[0].set_value("Dois-je encore payer la TAP ?").run()
     assert not app.exception

@@ -10,7 +10,6 @@ import streamlit as st
 from pme.corpus import Passage, Source, consulted_on, load_passages
 from pme.search import Search, build_search
 
-REPO = "https://github.com/ayaaouimeur/aide-decision-pme"
 CSS = """
 <style>
 /* Mêmes couleurs que .streamlit/config.toml : clair, puis sombre */
@@ -24,6 +23,12 @@ h1 {letter-spacing: -0.025em; text-wrap: balance;}
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: inherit; opacity: 1;}
 [data-testid="stCaptionContainer"] {opacity: .74;}
 [data-testid="stNavSectionHeader"], [data-testid="stNavSectionHeader"] * {font-size: 1.02rem; font-weight: 680; letter-spacing: -0.01em; color: inherit; opacity: 1;}
+
+/* Les boutons « Fork » et GitHub ajoutés par Streamlit Cloud n'ont pas d'intérêt pour les visiteurs. Le menu du thème reste. */
+[data-testid="stToolbarActions"] {display: none;}
+
+/* Signature discrète */
+.signature {font-size: .78rem; opacity: .65; margin: 0;}
 
 /* Conversation */
 [class*="st-key-question-"] {align-items: flex-end; margin-top: .9rem;}
@@ -81,9 +86,14 @@ def notice() -> str:
     )
 
 
+def signature() -> None:
+    st.html('<p class="signature">Conçu par Aya Aouimeur</p>')
+
+
 def footer() -> None:
     st.divider()
-    st.caption(f"{notice()}  \nConçu par Aya Aouimeur. [Code et tests sur GitHub]({REPO})")
+    st.caption(notice())
+    signature()
 
 
 def secret(name: str) -> str:
