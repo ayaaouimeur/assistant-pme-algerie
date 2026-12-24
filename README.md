@@ -4,6 +4,8 @@ Un assistant avec qui l'on discute pour créer ou gérer une petite entreprise e
 
 *English summary: a conversational assistant for small businesses in Algeria, in French, Arabic or English. It remembers the conversation, calls tested calculators, gives verified official links, and removes any sentence whose numbers or links it cannot prove.*
 
+**[Essayer l'assistant en ligne](https://aide-decision-pme-6t3ova3nrf9jwn8wvvfcph.streamlit.app/)** · *Try the live app.* Rien à installer, pas de compte. Si l'application est en veille, cliquez sur le bouton pour la réveiller et patientez un instant.
+
 ![Une conversation avec l'assistant, avec ses sources et les questions proposées](docs/assistant.png)
 
 ## Ce qu'il fait
