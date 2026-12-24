@@ -1,0 +1,7 @@
+httpx==0.29.0
+numpy==2.4.6
+onnxruntime==1.32.0
+python-dotenv==1.2.4
+PyYAML==6.0.5
+streamlit==1.69.0
+tokenizers==0.23.3

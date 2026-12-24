@@ -1,0 +1,46 @@
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "'Mona Sans', 'Segoe UI', Tahoma, sans-serif"
+headingFont = "'Mona Sans', 'Segoe UI', Tahoma, sans-serif"
+headingFontWeights = [700, 600, 600]
+headingFontSizes = ["2.35rem", "1.5rem", "1.15rem"]
+baseRadius = "0.4rem"
+linkUnderline = true
+metricValueFontSize = "1.7rem"
+metricValueFontWeight = 600
+
+[[theme.fontFaces]]
+family = "Mona Sans"
+url = "app/static/mona-sans-latin-wght-normal.woff2"
+weight = "200 900"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212"
+
+[[theme.fontFaces]]
+family = "Mona Sans"
+url = "app/static/mona-sans-latin-ext-wght-normal.woff2"
+weight = "200 900"
+unicodeRange = "U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F"
+
+[theme.light]
+primaryColor = "#0b6a58"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef4f2"
+textColor = "#13211d"
+borderColor = "#cfdcd8"
+linkColor = "#0b6a58"
+
+[theme.dark]
+primaryColor = "#4fc3a6"
+backgroundColor = "#0f1917"
+secondaryBackgroundColor = "#182623"
+textColor = "#e6efec"
+borderColor = "#2c403b"
+linkColor = "#6fd3b9"

@@ -1,0 +1,20 @@
+# Secrets : jamais sur GitHub
+.env
+*.env
+!.env.example
+.streamlit/secrets.toml
+
+# Environnements et caches
+.venv/
+venv/
+env/
+rag_env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Index de l'ancienne version
+chroma_db*/
+
+# Résultats détaillés des tests de réponses
+eval/runs/

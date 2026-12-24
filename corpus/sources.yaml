@@ -1,0 +1,41 @@
+# Registre des sources. « page » est la date de mise à jour affichée par la page, quand elle existe.
+# officiel: false = source secondaire, utilisée seulement quand le texte officiel n'était pas consultable en ligne.
+consulte: 2026-12-24
+sources:
+  dgi-ifu: {organisme: Direction générale des impôts, titre: "Le régime de l'impôt forfaitaire unique", page: 2026-09-20, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-forfaitaire-unique/ifu"}
+  dgi-reel: {organisme: Direction générale des impôts, titre: "Qu'est-ce que le régime réel", page: 2026-09-20, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/regime-reel"}
+  dgi-ibs: {organisme: Direction générale des impôts, titre: "L'impôt sur les bénéfices des sociétés", page: 2023-02-26, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/ibs"}
+  dgi-tva: {organisme: Direction générale des impôts, titre: "La taxe sur la valeur ajoutée", page: 2026-02-23, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/la-taxe-sur-la-valeur-ajoutee"}
+  dgi-tls: {organisme: Direction générale des impôts, titre: "Taxe locale de solidarité", officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/tls"}
+  dgi-enregistrement: {organisme: Direction générale des impôts, titre: "Droits d'enregistrement applicables aux sociétés", page: 2026-02-26, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/droits-enregistrement-societes"}
+  dgi-creation: {organisme: Direction générale des impôts, titre: "Création d'entreprise", page: 2023-12-24, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/nouveau-contribuable-fr/creation-dentreprise"}
+  dgi-dossier: {organisme: Direction générale des impôts, titre: "Ouvrir un dossier fiscal", page: 2023-12-26, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/nouveau-contribuable-fr/ouvrir-dossier-fiscal"}
+  dgi-emploi: {organisme: Direction générale des impôts, titre: "Dispositifs d'aide à l'emploi (ANADE, ANGEM et CNAC)", page: 2026-03-30, officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/avantages-investissement/investissements-et-emplois/dispositifs-daide-a-lemploi"}
+  cnrc-portail: {organisme: Centre national du registre du commerce, titre: "Portail de création d'entreprise", officiel: true, url: "https://sidjilcom.cnrc.dz/web/sidjilcom/inscription_en_ligne"}
+  cnrc-guide: {organisme: Centre national du registre du commerce, titre: "Conditions et modalités d'inscription", officiel: true, url: "https://sidjilcom.cnrc.dz/web/sidjilcom/guide-of-formalities"}
+  cnrc-dossier: {organisme: Centre national du registre du commerce, titre: "Dossier à fournir", officiel: true, url: "https://sidjilcom.cnrc.dz/web/sidjilcom/-/dossier-a-fournir/1.8"}
+  cnrc-tarifs: {organisme: Centre national du registre du commerce, titre: "Tarifs", officiel: true, url: "https://sidjilcom.cnrc.dz/web/sidjilcom/tarifs"}
+  cnrc-nom: {organisme: Centre national du registre du commerce, titre: "Recherches d'antériorités", officiel: true, url: "https://sidjilcom.cnrc.dz/web/sidjilcom/-/recherches-d-anteriorites/2.1"}
+  cnrc-comptes: {organisme: Centre national du registre du commerce, titre: "Comptes sociaux", officiel: true, url: "https://sidjilcom.cnrc.dz/web/sidjilcom/-/comptes-sociaux/3.0"}
+  cnrc-accueil: {organisme: Centre national du registre du commerce, titre: "Communiqué sur les bénéficiaires effectifs", officiel: true, url: "https://sidjilcom.cnrc.dz/"}
+  aapi-creation: {organisme: Agence algérienne de promotion de l'investissement, titre: "Création d'entreprise", officiel: true, url: "https://aapi.dz/creation-dentreprise/"}
+  aapi-incitation: {organisme: Agence algérienne de promotion de l'investissement, titre: "Régimes d'incitation", officiel: true, url: "https://aapi.dz/regimes-dincitation/"}
+  aapi-fiscal: {organisme: Agence algérienne de promotion de l'investissement, titre: "Système fiscal", officiel: true, url: "https://aapi.dz/systeme-fiscal/"}
+  aapi-social: {organisme: Agence algérienne de promotion de l'investissement, titre: "Régimes sociaux", officiel: true, url: "https://aapi.dz/regimes-sociaux/"}
+  aapi-faq: {organisme: Agence algérienne de promotion de l'investissement, titre: "Questions fréquentes", officiel: true, url: "https://aapi.dz/faq/"}
+  nesda-financement: {organisme: NESDA (ex-ANSEJ), titre: "Financement", officiel: true, url: "https://www.nesda.dz/Home/Financement"}
+  nesda-avantages: {organisme: NESDA (ex-ANSEJ), titre: "Avantages", officiel: true, url: "https://www.nesda.dz/Home/Avantage"}
+  nesda-accueil: {organisme: NESDA (ex-ANSEJ), titre: "Présentation et questions fréquentes", officiel: true, url: "https://www.nesda.dz/"}
+  angem-financement: {organisme: ANGEM, titre: "Services financiers", officiel: true, url: "https://www.angem.dz/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a%d8%a9/"}
+  angem-accueil: {organisme: ANGEM, titre: "Parcours d'un demandeur de micro-crédit", officiel: true, url: "https://www.angem.dz/fr/"}
+  cnas-employeurs: {organisme: CNAS, titre: "Employeurs", page: 2025-04-29, officiel: true, url: "https://cnas.dz/%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d8%ae%d8%af%d9%85%d9%8a%d9%86/"}
+  anae: {organisme: Agence nationale de l'auto-entrepreneur, titre: "Éligibilité et carte d'auto-entrepreneur", officiel: true, url: "https://anae.dz/fr/"}
+  startup-label: {organisme: Portail national des start-up, titre: "Label start-up", officiel: true, url: "https://www.startup.dz/pour-les-startups/"}
+  startup-projet: {organisme: Portail national des start-up, titre: "Label projet innovant", officiel: true, url: "https://startup.dz/label-projet"}
+  startup-asf: {organisme: Portail national des start-up, titre: "Algerian Startup Fund", officiel: true, url: "https://www.startup.dz/asf"}
+  radio-spas: {organisme: Radio algérienne, titre: "Une nouvelle forme juridique dédiée aux start-up", page: 2022-05-19, officiel: false, url: "https://news.radioalgerie.dz/fr/node/9468"}
+  hsabet-casnos: {organisme: Hsabet, titre: "Guide CASNOS (cite le décret 15-289)", page: 2026-09-27, officiel: false, url: "https://hsabet.com/fr/guides/casnos-algerie"}
+  upgrowth-sarl: {organisme: UpGrowth, titre: "Statuts de SARL (cite la loi 15-20)", officiel: false, url: "https://www.upgrowth.dz/modele-statuts-sarl-algerie"}
+  eco-snmg: {organisme: Algérie Eco, titre: "Entrée en vigueur du SNMG à 24 000 DA", page: 2026-01-14, officiel: false, url: "https://algerie-eco.com/2026/01/14/algerie-entree-en-vigueur-du-nouveau-salaire-minimum-fixe-a-24-000-da/"}
+  aps-lf2027: {organisme: "Consulat d'Algérie à Nantes (dépêche APS)", titre: "Signature de la loi de finances 2027", page: 2026-12-20, officiel: true, url: "https://consulat-nantes-algerie.fr/14028/le-president-de-la-republique-signe-la-loi-de-finances-2027/"}
+  winalco-lf2027: {organisme: Winalco, titre: "Suivi de la loi de finances 2027", page: 2026-12-23, officiel: false, url: "https://winalco.dz/actualites/loi-de-finances-2027-algerie"}

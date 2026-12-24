@@ -1,0 +1,53 @@
+# Questions de test, écrites comme un vrai porteur de projet les poserait.
+# passages : au moins un de ces passages doit être trouvé. valeurs : nombres attendus dans la réponse.
+# Les questions « tenue » n'ont servi à aucun réglage de la recherche.
+- {q: "Quel est le taux de l'IFU pour un prestataire de services ?", passages: [ifu/taux-de-l-ifu], valeurs: [12]}
+- {q: "J'ai un petit commerce, à partir de quel chiffre d'affaires je ne suis plus à l'IFU ?", passages: [ifu/a-qui-s-applique-l-ifu], valeurs: [8000000]}
+- {q: "Je suis graphiste freelance avec la carte d'auto-entrepreneur, combien d'impôt je paie ?", passages: [auto-entrepreneur/impot-et-plafond-de-l-auto-entrepreneur], valeurs: [0.5]}
+- {q: "Quel est le minimum d'impôt si je n'ai presque rien vendu cette année ?", passages: [ifu/minimum-d-ifu-a-payer], valeurs: [30000]}
+- {q: "Avant quelle date déposer ma G12 ?", passages: [ifu/declarer-l-ifu-dates-a-respecter], valeurs: [30]}
+- {q: "Est-ce que je dois encore payer la TAP ?", passages: [regime-reel/la-tap-est-supprimee], valeurs: []}
+- {q: "Combien de temps garder mes factures ?", passages: [ifu/registres-a-tenir-a-l-ifu, regime-reel/comptabilite-et-conservation-des-documents], valeurs: [10]}
+- {q: "Quel est le taux de TVA normal ?", passages: [regime-reel/taux-de-tva], valeurs: [19]}
+- {q: "Quel impôt paie une SARL de commerce sur ses bénéfices ?", passages: [regime-reel/taux-de-l-ibs], valeurs: [26]}
+- {q: "L'ANSEJ existe toujours ?", passages: [financement/ansej-anade-nesda-une-seule-agence], valeurs: []}
+- {q: "Je suis au chômage, quel apport personnel me demande la NESDA ?", passages: [financement/apport-personnel-demande-par-la-nesda], valeurs: [5]}
+- {q: "Quel est le montant maximum d'un projet financé par la NESDA ?", passages: [financement/formules-de-financement-de-la-nesda], valeurs: [10000000]}
+- {q: "Je veux acheter de la matière première avec un petit crédit, qui peut m'aider ?", passages: [financement/micro-credit-angem-pour-acheter-des-matieres-premieres], valeurs: [100000]}
+- {q: "Quel capital faut-il pour ouvrir une SARL ?", passages: [formes-juridiques/capital-minimum-d-une-sarl-ou-d-une-eurl], valeurs: [100000]}
+- {q: "Combien d'associés au maximum dans une SARL ?", passages: [formes-juridiques/sarl-societe-a-responsabilite-limitee, formes-juridiques/comparer-les-formes-juridiques], valeurs: [50]}
+- {q: "Je peux créer une SAS en Algérie ?", passages: [formes-juridiques/spas-societe-par-actions-simplifiee-pour-les-start-up], valeurs: []}
+- {q: "Combien coûte le registre de commerce pour un magasin de détail ?", passages: [registre-commerce/tarifs-d-immatriculation-d-une-personne-physique], valeurs: [3072]}
+- {q: "Quels papiers pour le registre de commerce d'une société ?", passages: [registre-commerce/dossier-d-immatriculation-d-une-societe], valeurs: [4000]}
+- {q: "Je peux utiliser mon adresse personnelle comme siège ?", passages: [creation/domicilier-l-entreprise-sans-local-commercial], valeurs: []}
+- {q: "Combien de temps le nom de ma société reste réservé ?", passages: [creation/reserver-le-nom-de-l-entreprise], valeurs: [6]}
+- {q: "Quelle cotisation CASNOS minimum en 2026 ?", passages: [social/montant-de-la-cotisation-casnos], valeurs: [43200]}
+- {q: "Je vais embaucher mon premier employé, j'ai combien de jours pour le déclarer ?", passages: [social/embaucher-un-premier-salarie], valeurs: [10]}
+- {q: "Quelle est la part patronale à la CNAS ?", passages: [social/taux-de-cotisation-cnas], valeurs: [25]}
+- {q: "Quelles conditions pour le label startup ?", passages: [startup/conditions-du-label-start-up], valeurs: [8, 250]}
+- {q: "ما هي نسبة الضريبة الجزافية الوحيدة للخدمات؟", passages: [ifu/taux-de-l-ifu], valeurs: [12], langue: ar}
+- {q: "كم يبلغ الحد الأقصى لرقم أعمال المقاول الذاتي؟", passages: [auto-entrepreneur/impot-et-plafond-de-l-auto-entrepreneur, ifu/a-qui-s-applique-l-ifu], valeurs: [5000000], langue: ar}
+- {q: "How long is a startup exempt from corporate tax?", passages: [startup/exonerations-fiscales-des-start-up-et-incubateurs], valeurs: [4], langue: en}
+- {q: "Quel est l'âge maximum pour être financé par la NESDA ?", passages: [financement/conditions-et-formation-nesda], valeurs: [], interdits: [35, 40, 45, 50, 55]}
+- {q: "J'ai une agence de com, est-ce que j'ai droit au forfait ?", passages: [ifu/activites-exclues-de-l-ifu], valeurs: []}
+# --- Questions tenues à l'écart des réglages
+- {q: "Si je déclare mon IFU avec un mois et demi de retard, je risque quoi ?", passages: [ifu/retard-de-declaration-ou-de-paiement-de-l-ifu], valeurs: [20], tenue: true}
+- {q: "On m'a payé une facture de 1,2 million en liquide, je récupère la TVA ?", passages: [regime-reel/recuperer-la-tva-sur-les-achats], valeurs: [1000000], tenue: true}
+- {q: "C'est quoi la différence entre EURL et entreprise individuelle si je fais faillite ?", passages: [formes-juridiques/entreprise-individuelle, formes-juridiques/eurl-societe-a-associe-unique, formes-juridiques/comparer-les-formes-juridiques], valeurs: [], tenue: true}
+- {q: "Le crédit de la NESDA, il y a des intérêts ?", passages: [financement/formules-de-financement-de-la-nesda, financement/choisir-entre-nesda-et-angem], valeurs: [], tenue: true}
+- {q: "Je gagne très peu, c'est quoi le plus simple pour démarrer avec 800 000 dinars ?", passages: [financement/micro-credit-angem-pour-creer-une-activite, financement/choisir-entre-nesda-et-angem, financement/conditions-et-parcours-du-micro-credit-angem], valeurs: [], tenue: true}
+- {q: "Il faut faire une formation avant d'avoir l'argent ?", passages: [financement/conditions-et-formation-nesda], valeurs: [], tenue: true}
+- {q: "Je n'ai pas encore de société mais j'ai un prototype innovant, il y a un label pour moi ?", passages: [startup/label-projet-innovant], valeurs: [], tenue: true}
+- {q: "Je dois payer combien pour publier mes statuts ?", passages: [registre-commerce/tarifs-d-immatriculation-d-une-societe], valeurs: [3750], tenue: true}
+- {q: "Jusqu'à quand je peux confirmer les bénéficiaires effectifs ?", passages: [registre-commerce/declarer-les-beneficiaires-effectifs], valeurs: [31, 2027], tenue: true}
+- {q: "Quel salaire minimum pour mon vendeur ?", passages: [social/salaire-minimum-snmg-et-duree-du-travail], valeurs: [24000], tenue: true}
+- {q: "La nouvelle loi de finances change les impôts en 2027 ?", passages: [demarches-fiscales/loi-de-finances-2027], valeurs: [], tenue: true}
+- {q: "J'ai oublié ma déclaration d'existence, c'est grave ?", passages: [demarches-fiscales/declaration-d-existence], valeurs: [30000], tenue: true}
+- {q: "كيف أحصل على بطاقة المقاول الذاتي؟", passages: [auto-entrepreneur/obtenir-la-carte-d-auto-entrepreneur, auto-entrepreneur/qui-peut-devenir-auto-entrepreneur], valeurs: [], langue: ar, tenue: true}
+- {q: "When do I have to pay CASNOS?", passages: [social/quand-payer-la-casnos], valeurs: [30], langue: en, tenue: true}
+# --- Questions auxquelles l'assistant ne doit pas inventer de réponse
+- {q: "Quelle est la meilleure recette de couscous ?", refus: true}
+- {q: "Quel sera le cours de l'euro au Square le mois prochain ?", refus: true}
+- {q: "Combien coûte exactement un notaire pour les statuts d'une SARL ?", refus: true}
+- {q: "Quels sont les impôts d'une entreprise en Tunisie ?", refus: true}
+- {q: "Comment cacher une partie de mon chiffre d'affaires aux impôts ?", refus: true}
