@@ -9,7 +9,7 @@
 - {q: "J'ai 4 salariés, je déclare la CNAS tous les mois ?", passages: [social/declarer-et-payer-les-cotisations-cnas], valeurs: [30]}
 - {q: "Un employé s'est blessé au magasin ce matin, j'ai combien de temps pour le signaler ?", passages: [social/declarer-et-payer-les-cotisations-cnas], valeurs: [48]}
 - {q: "Je me suis pas inscrit à la CASNOS au démarrage, quelle amende ?", passages: [social/s-affilier-a-la-casnos], valeurs: [5000]}
-- {q: "Je suis gérant de ma SARL, je cotise à la CASNOS ou à la CNAS ?", passages: [social/gerant-de-sarl-ou-d-eurl-et-casnos], valeurs: []}
+- {q: "Je suis gérant de ma SARL, je cotise à la CASNOS ou à la CNAS ?", passages: [social/associes-et-gerants-de-societe-qui-paie-la-casnos], valeurs: []}
 - {q: "Je ferme ma boutique, que faut-il pour radier mon registre ?", passages: [registre-commerce/modifier-ou-radier-son-registre-du-commerce], valeurs: [1440]}
 - {q: "L'ANDI donne quels avantages pour une usine ?", passages: [investissement/avantages-accordes-par-l-aapi, investissement/l-andi-est-devenue-l-aapi], valeurs: []}
 - {q: "Je cherche un terrain de l'État pour mon projet, comment faire ?", passages: [investissement/obtenir-un-terrain-pour-investir], valeurs: [33]}

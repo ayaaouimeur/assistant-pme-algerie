@@ -1,0 +1,30 @@
+# Annuaire des sites officiels. L'assistant ne peut donner un lien que s'il figure ici ou dans sources.yaml.
+# Chaque adresse a été ouverte à la date « consulte » de sources.yaml.
+- {nom: "Auto-entrepreneur (ANAE)", url: "https://anae.dz/fr/", usage: "site officiel de l'auto-entrepreneur : conditions, actualités, contact"}
+- {nom: "Demander la carte d'auto-entrepreneur", url: "https://anae.dz/user/ae/register", usage: "créer son compte et s'inscrire en ligne pour obtenir la carte d'auto-entrepreneur"}
+- {nom: "Espace auto-entrepreneur", url: "https://anae.dz/auth", usage: "se connecter à son compte d'auto-entrepreneur"}
+- {nom: "Activités d'auto-entrepreneur", url: "https://activities.anae.dz/", usage: "liste officielle des activités autorisées pour l'auto-entrepreneur"}
+- {nom: "Registre du commerce (CNRC, Sidjilcom)", url: "https://sidjilcom.cnrc.dz/", usage: "registre du commerce : recherche, tarifs, comptes sociaux, formalités"}
+- {nom: "Portail de création d'entreprise (CNRC)", url: "https://sidjilcom.cnrc.dz/web/sidjilcom/inscription_en_ligne", usage: "créer son entreprise et s'inscrire au registre du commerce en ligne"}
+- {nom: "Impôts (DGI)", url: "https://www.mfdgi.gov.dz/fr/", usage: "règles fiscales, formulaires, actualités des impôts"}
+- {nom: "Jibayatic", url: "https://jibayatic.mf.gov.dz/", usage: "déclarer et payer ses impôts en ligne"}
+- {nom: "NIF en ligne", url: "https://nifenligne.mf.gov.dz/", usage: "demander, suivre, imprimer ou vérifier le numéro d'identification fiscale (NIF)"}
+- {nom: "CASNOS", url: "https://casnos.dz/", usage: "sécurité sociale et retraite des indépendants, commerçants, artisans et associés"}
+- {nom: "Damancom (CASNOS)", url: "https://damancom.casnos.dz/", usage: "s'affilier à la CASNOS, déclarer son revenu, payer, simuler sa cotisation en ligne"}
+- {nom: "CNAS", url: "https://cnas.dz/fr/", usage: "sécurité sociale des salariés, obligations de l'employeur"}
+- {nom: "Télédéclaration CNAS", url: "https://teledeclaration.cnas.dz/", usage: "déclarer ses salariés et ses cotisations CNAS en ligne"}
+- {nom: "NESDA (ex-ANSEJ, ex-ANADE)", url: "https://www.nesda.dz/", usage: "aide et financement des petites entreprises"}
+- {nom: "Inscription NESDA", url: "https://myproject.nesda.dz/Home/Inscrire", usage: "s'inscrire en ligne à la NESDA pour créer ou agrandir son entreprise"}
+- {nom: "ANGEM", url: "https://www.angem.dz/fr/", usage: "micro-crédit pour acheter des matières premières ou créer une petite activité"}
+- {nom: "CNAC", url: "https://www.cnac.dz/", usage: "caisse d'assurance chômage"}
+- {nom: "AAPI (ex-ANDI)", url: "https://aapi.dz/", usage: "investissement : avantages, guides de création d'entreprise"}
+- {nom: "Plateforme de l'investisseur (AAPI)", url: "https://invest.gov.dz/", usage: "enregistrer un investissement et demander un terrain en ligne"}
+- {nom: "Start-up", url: "https://startup.dz/", usage: "demander le label start-up, projet innovant ou incubateur"}
+- {nom: "Algerian Startup Fund (ASF)", url: "https://asf.dz/", usage: "fonds public d'investissement dans les start-up"}
+- {nom: "INAPI", url: "https://inapi.dz/", usage: "propriété industrielle : marques, brevets, dessins et modèles"}
+- {nom: "Déposer une marque (INAPI)", url: "https://inapi.dz/markFilingInfo", usage: "étapes et dossier pour déposer une marque"}
+- {nom: "Ministère du Commerce", url: "https://www.commerce.gov.dz/fr/", usage: "réglementation du commerce, activités réglementées, commerce en ligne"}
+- {nom: "Tourisme et artisanat (ministère)", url: "https://www.mta.gov.dz/", usage: "artisanat, métiers et tourisme"}
+- {nom: "ANEM", url: "https://www.anem.dz/", usage: "agence de l'emploi : recruter, publier une offre"}
+- {nom: "GIE Monétique", url: "https://giemonetique.dz/", usage: "paiement électronique et terminaux de paiement"}
+- {nom: "Chambre de commerce (CACI)", url: "https://www.caci.dz/", usage: "chambre algérienne de commerce et d'industrie : formations, services aux entreprises"}

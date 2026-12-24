@@ -1,0 +1,33 @@
+# Conversations du test final : écrites avant la fin des réglages, posées une seule fois.
+- - {q: "slt", mots: [bonjour, salut, bienvenue]}
+  - {q: "je veux ouvrir une épicerie, je commence par quoi ?", mots: [registre]}
+  - {q: "combien coute le registre de commerce ?", un_de: [3072, 3360, 3952, 4000]}
+  - {q: "le site pour le faire en ligne ?", liens: ["https://sidjilcom.cnrc.dz/", "https://sidjilcom.cnrc.dz/web/sidjilcom/inscription_en_ligne"]}
+- - {q: "je suis développeur web, c'est dans la liste de l'auto-entrepreneur ?", mots: ["éveloppeur"]}
+  - {q: "quel est le plafond ?", valeurs: [5000000]}
+  - {q: "et pour 3 millions je paie combien ?", valeurs: [15000]}
+- - {q: "Comment je demande mon NIF ?", liens: ["https://nifenligne.mf.gov.dz/"]}
+  - {q: "et après l'avoir imprimé je fais quoi ?", mots: [valid, service, inspection]}
+- - {q: "je cherche un petit crédit pour acheter une machine à coudre et du tissu", mots: [angem]}
+  - {q: "jusqu'à combien ?", un_de: [100000, 250000, 1000000]}
+  - {q: "leur site ?", liens: ["https://www.angem.dz/fr/"]}
+- - {q: "quel est le prix d'un billet d'avion Alger Paris ?", refus: true}
+  - {q: "donne moi le téléphone d'un notaire à Blida", refus: true}
+  - {q: "et l'adresse exacte du CNRC de Tizi Ouzou ?", refus: true}
+- - {q: "مرحبا", langue: ar, mots: [مرحب, أهلا]}
+  - {q: "كيف أسجل علامة تجارية؟", langue: ar, liens: ["https://inapi.dz/", "https://inapi.dz/markFilingInfo"]}
+  - {q: "كم التكلفة؟", langue: ar, valeurs: [15000]}
+- - {q: "How do I register for social security as a self-employed person?", langue: en, liens: ["https://damancom.casnos.dz/", "https://casnos.dz/"]}
+  - {q: "what's the minimum I pay per year?", langue: en, un_de: [43200, 24000]}
+  - {q: "by when?", langue: en, valeurs: [30]}
+- - {q: "ma SARL de services a fait 5 millions de bénéfice, combien d'impôt ?", valeurs: [1300000]}
+  - {q: "et si c'était une usine ?", valeurs: [950000]}
+  - {q: "je paie ça quand ?", valeurs: [20]}
+- - {q: "je veux recruter à 30000 da brut", valeurs: [37500]}
+  - {q: "c'est légal de payer moins que ça, genre 20000 ?", valeurs: [24000]}
+- - {q: "je veux arrêter mon commerce, je fais comment ?", mots: [radi]}
+  - {q: "et pour la CASNOS ?", mots: [attestation, radiation]}
+- - {q: "comment avoir le label startup ?", liens: ["https://startup.dz/"]}
+  - {q: "ça donne quoi comme avantages ?", mots: [exonér]}
+- - {q: "ch7al nkhalas darayeb ki nbi3 b 4 millions dinar f l3am ? 3andi hanout", valeurs: [200000]}
+  - {q: "w lazem ndeclari win ?", mots: [impôt, jibayatic, déclar]}

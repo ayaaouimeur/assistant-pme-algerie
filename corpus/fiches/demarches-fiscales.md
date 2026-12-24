@@ -7,8 +7,8 @@ Toute nouvelle entreprise dépose une déclaration d'existence (série G n°8) a
 Sources : dgi-ifu, dgi-dossier
 
 ## Obtenir le NIF
-Le numéro d'identification fiscale (NIF) est obligatoire pour toute personne physique ou morale qui exerce une activité. La demande, le suivi et l'attestation se font en ligne sur le portail d'immatriculation fiscale de la DGI. Avec le portail de création d'entreprise du CNRC, le NIF est attribué en même temps que le registre du commerce.
-Sources : dgi-dossier, aapi-creation
+Le numéro d'identification fiscale (NIF) est obligatoire pour toute personne physique ou morale qui exerce une activité. La demande, le suivi et l'attestation se font en ligne sur nifenligne.mf.gov.dz, le portail d'immatriculation fiscale de la DGI : remplir le formulaire « personne physique » ou « personne morale », garder l'accusé de réception et son numéro de demande, suivre la demande, imprimer l'attestation, puis la faire valider par le service des impôts qui gère le dossier. Cette procédure concerne les personnes physiques nées en Algérie et les sociétés inscrites au registre du commerce. Avec le portail de création d'entreprise du CNRC, le NIF est attribué en même temps que le registre du commerce.
+Sources : dgi-nif, dgi-dossier, aapi-creation
 
 ## Dossier fiscal d'une personne physique
 Documents demandés : la déclaration d'existence G n°8, l'acte de naissance, la copie de la carte d'identité, le certificat de résidence, le justificatif d'activité (registre du commerce, carte d'artisan, agrément ou carte d'auto-entrepreneur) et le contrat de location ou l'acte de propriété du local.

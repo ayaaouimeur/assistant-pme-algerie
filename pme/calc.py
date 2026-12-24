@@ -41,6 +41,35 @@ def ifu(chiffre_affaires: int, activite: str) -> Ifu:
     return Ifu(chiffre_affaires <= plafond, plafond, calcule, minimum, du, tranches)
 
 
+IBS = {
+    "Production de biens": Decimal("0.19"),
+    "Bâtiment, travaux publics, hydraulique, tourisme": Decimal("0.23"),
+    "Commerce, services et autres": Decimal("0.26"),
+}
+IBS_MINIMUM = 10_000
+IRG = ((240_000, 0), (480_000, 23), (960_000, 27), (1_920_000, 30), (3_840_000, 33), (None, 35))
+
+
+def ibs(benefice: int, activite: str) -> int:
+    return max(dinars(max(benefice, 0) * IBS[activite]), IBS_MINIMUM)
+
+
+def irg(benefice: int) -> int:
+    """Barème annuel par tranches : chaque taux ne s'applique qu'à la part située dans sa tranche."""
+    total, bas = Decimal(0), 0
+    for haut, taux in IRG:
+        part = max(0, (benefice if haut is None else min(benefice, haut)) - bas)
+        total += Decimal(part) * taux / 100
+        bas = haut or bas
+    return dinars(total)
+
+
+def salaire(brut: int) -> tuple[int, int, int]:
+    """Retenue du salarié (9 %), part de l'employeur (25 %) et coût total pour l'entreprise, avant IRG."""
+    retenue, employeur = dinars(brut * Decimal("0.09")), dinars(brut * Decimal("0.25"))
+    return retenue, employeur, brut + employeur
+
+
 def casnos(assiette: int) -> tuple[int, int]:
     """Assiette retenue et cotisation annuelle : 15 %, entre 12 fois le SNMG et 20 fois ce montant."""
     plancher = 12 * SNMG

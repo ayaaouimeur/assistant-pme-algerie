@@ -6,6 +6,7 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "minimal"
+showErrorDetails = "none"
 
 [theme]
 font = "'Mona Sans', 'Segoe UI', Tahoma, sans-serif"

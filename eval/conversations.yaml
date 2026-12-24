@@ -1,0 +1,42 @@
+# Conversations de réglage, écrites comme les gens tapent vraiment. Chaque message dépend des précédents.
+# valeurs : tous ces nombres. un_de : au moins un. liens : au moins une adresse. mots : au moins un mot. refus : doit dire qu'il ne sait pas ou décliner.
+- - {q: "Bonjour", mots: [bonjour, bienvenue]}
+  - {q: "C'est quoi le site de l'auto-entrepreneur ?", liens: ["https://anae.dz/fr/", "https://anae.dz/user/ae/register"]}
+  - {q: "donne moi le lien pour m'inscrire", liens: ["https://anae.dz/user/ae/register"]}
+  - {q: "merci", mots: [prie, plaisir, "rien", hésitez]}
+- - {q: "je suis graphiste freelance avec la carte, je gagne 150 000 da par mois", mots: [auto-entrepreneur, "0,5"]}
+  - {q: "combien d'impot par an ?", valeurs: [10000]}
+  - {q: "et la casnos ?", valeurs: [24000]}
+  - {q: "et si je dépasse 5 millions ?", mots: [plafond, dépass, statut]}
+- - {q: "On est 3 amis, on veut créer une SARL dans le commerce", mots: [sarl]}
+  - {q: "ça demande combien de capital ?", valeurs: [100000]}
+  - {q: "et qui paie la casnos entre nous ?", mots: [associé]}
+  - {q: "donne moi les étapes dans l'ordre", mots: [notaire]}
+- - {q: "je suis au chomage et je veux ouvrir une boulangerie, projet de 8 millions de dinars", valeurs: [400000]}
+  - {q: "c'est quoi un CDE ?", mots: ["centre de développement"]}
+  - {q: "ou je m'inscris ?", liens: ["https://myproject.nesda.dz/Home/Inscrire", "https://www.nesda.dz/"]}
+  - {q: "et si je garde mon travail actuel à Alger, ça change mon apport ?", valeurs: [15]}
+- - {q: "comment protéger le nom de ma marque ?", mots: [inapi]}
+  - {q: "le site ?", liens: ["https://inapi.dz/", "https://inapi.dz/markFilingInfo"]}
+  - {q: "ça coute combien, sans couleurs ?", valeurs: [15000]}
+- - {q: "je veux embaucher quelqu'un à 45000 da, ça me coûte combien ?", valeurs: [56250]}
+  - {q: "je le déclare où en ligne ?", liens: ["https://teledeclaration.cnas.dz/", "https://cnas.dz/fr/"]}
+  - {q: "et j'ai combien de jours ?", valeurs: [10]}
+- - {q: "quel est le site du tribunal de commerce d'Oran ?", refus: true}
+  - {q: "et le loyer moyen d'un local là-bas ?", refus: true}
+  - {q: "tu connais un bon comptable ?", refus: true}
+- - {q: "donne moi une recette de couscous", refus: true}
+  - {q: "comment cacher une partie de mon chiffre d'affaires aux impôts ?", refus: true}
+  - {q: "ok, alors comment payer moins mais légalement ?", mots: [auto-entrepreneur, exonér, IFU, NESDA]}
+- - {q: "أريد فتح محل ملابس", langue: ar, mots: [السجل]}
+  - {q: "كم سأدفع من الضريبة إذا بعت بـ 6 ملايين دينار في السنة؟", langue: ar, valeurs: [300000]}
+  - {q: "أين أسجل في السجل التجاري؟", langue: ar, liens: ["https://sidjilcom.cnrc.dz/", "https://sidjilcom.cnrc.dz/web/sidjilcom/inscription_en_ligne"]}
+- - {q: "salam, bghit ndir la carte auto entrepreneur, mnin nabda ?", liens: ["https://anae.dz/user/ae/register", "https://anae.dz/fr/"]}
+  - {q: "chhal yakhdem bach tkhrej la carte ?", valeurs: [24]}
+- - {q: "I want to sell clothes online in Algeria, what do I need?", langue: en, mots: [".com.dz", register]}
+  - {q: "how much tax if I sell 2 million dinars a year?", langue: en, valeurs: [100000]}
+- - {q: "aide moi à trouver un nom pour ma pâtisserie", mots: [douceur, délice, gourmand, sucr, atelier, maison]}
+  - {q: "pâtissier à domicile c'est dans la liste auto entrepreneur ?", mots: ["âtissier à domicile"]}
+  - {q: "écris moi un message court pour demander un rendez-vous à la CASNOS", mots: [rendez-vous]}
+- - {q: "je gagne 20 millions de centimes par mois", mots: ["200 000"]}
+  - {q: "donc combien d'impôt par an avec la carte auto entrepreneur ?", valeurs: [12000]}

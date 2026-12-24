@@ -37,6 +37,19 @@ class Passage:
         return f"{self.fiche}. {self.titre}\n{self.texte}"
 
 
+@dataclass(frozen=True)
+class Site:
+    nom: str
+    url: str
+    usage: str
+
+
+@lru_cache
+def load_sites() -> tuple[Site, ...]:
+    """Annuaire des sites officiels : les seuls liens que l'assistant peut donner, avec ceux des sources."""
+    return tuple(Site(**s) for s in yaml.safe_load((CORPUS / "sites.yaml").read_text(encoding="utf-8")))
+
+
 def _slug(text: str) -> str:
     from .text import normalize
 

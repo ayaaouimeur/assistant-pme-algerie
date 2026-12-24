@@ -18,6 +18,15 @@ Sources : cnrc-portail, aapi-creation
 9. S'affilier à la CASNOS dans les 10 jours.
 Sources : aapi-creation, aapi-faq
 
+## Ouvrir un magasin ou un commerce à son nom : les étapes
+Pour une entreprise individuelle (personne physique), sans société ni notaire :
+1. Avoir un local, avec un bail ou un acte de propriété. Vérifier si l'activité demande une autorisation.
+2. Payer le droit de timbre de 4 000 DA et les droits d'immatriculation.
+3. S'inscrire au registre du commerce, à l'antenne du CNRC ou en ligne sur le portail de création d'entreprise. Le dossier demandé à une personne physique ne contient pas d'attestation de réservation de nom.
+4. Déposer la déclaration d'existence (série G n°8) aux impôts dans les 30 jours du début de l'activité.
+5. S'affilier à la CASNOS dans les 10 jours du début de l'activité.
+Sources : cnrc-dossier, cnrc-portail, dgi-ifu, dgi-dossier, casnos-affiliation
+
 ## Réserver le nom de l'entreprise
 La réservation du nom (dénomination) se fait à l'antenne locale du CNRC ou en ligne sur Sidjilcom. On propose quatre noms par ordre de préférence. Au guichet, l'attestation est délivrée le jour même. Elle est valable six mois ; sans immatriculation ni prolongation, le nom redevient disponible pour d'autres. L'attestation d'enregistrement de dénomination coûte 800 DA, ou 700 DA en ligne.
 Sources : cnrc-nom, cnrc-tarifs

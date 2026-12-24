@@ -11,7 +11,7 @@ from pme.embed import Embedder
 from pme.search import Search
 
 QUESTIONS = yaml.safe_load((Path(__file__).parent / "questions.yaml").read_text(encoding="utf-8"))
-K = 8
+K = 7  # comme dans la conversation
 
 
 def rank(hits, expected) -> int | None:

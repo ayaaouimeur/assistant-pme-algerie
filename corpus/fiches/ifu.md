@@ -23,7 +23,7 @@ Le paiement se fait en totalité avec la déclaration prévisionnelle, au plus t
 Sources : dgi-ifu
 
 ## Minimum d'IFU à payer
-L'IFU ne peut pas être inférieur à 30 000 DA par an, même pour une année incomplète, une première année ou un projet aidé par l'ANADE (NESDA), l'ANGEM ou la CNAC. Ce minimum se paie en une seule fois. Pour un auto-entrepreneur, le minimum est de 10 000 DA.
+L'IFU ne peut pas être inférieur à 30 000 DA par an, même pour une année incomplète, une première année ou un projet aidé par l'ANADE (NESDA), l'ANGEM ou la CNAC. Ce minimum se paie en une seule fois, au plus tard le 30 juin, avec la déclaration prévisionnelle. Pour un auto-entrepreneur, le minimum est de 10 000 DA.
 Sources : dgi-ifu
 
 ## Retard de déclaration ou de paiement de l'IFU
@@ -37,6 +37,10 @@ Sources : dgi-ifu
 ## Passer de l'IFU au régime réel
 Un contribuable à l'IFU peut choisir le régime réel en le demandant aux impôts avant le 1er février de la première année concernée. Une nouvelle entreprise peut faire ce choix dans sa déclaration d'existence. Le régime réel permet de déduire les dépenses réellement engagées.
 Sources : dgi-ifu, dgi-reel
+
+## Payer moins d'impôts légalement
+Trois voies prévues par la loi. Premièrement, le statut d'auto-entrepreneur, si l'activité est dans la liste officielle et si le chiffre d'affaires ne dépasse pas 5 000 000 DA par an : l'impôt est de 0,5 % du chiffre d'affaires, contre 5 % ou 12 % à l'IFU normal. Deuxièmement, un projet aidé par la NESDA, l'ANGEM ou la CNAC : exonération d'IFU pendant trois ans, six ans dans une zone à promouvoir, seul le minimum de 30 000 DA reste dû. Troisièmement, le label start-up : exonération d'IBS ou d'IFU pendant quatre ans. Déclarer et payer dans les délais évite aussi les pénalités et permet de garder le paiement en trois fois. Cacher une partie du chiffre d'affaires est une fraude.
+Sources : dgi-ifu, dgi-faq, aapi-fiscal, dgi-ibs
 
 ## Exonérations d'IFU
 Les projets aidés par l'ANADE (NESDA), l'ANGEM ou la CNAC sont exonérés d'IFU pendant trois ans, six ans dans une zone à promouvoir, avec deux ans de plus en cas d'engagement à recruter au moins trois employés en contrat à durée indéterminée. Le minimum de 30 000 DA reste dû. Les entreprises labellisées start-up sont exonérées quatre ans, et deux ans de plus si le label est renouvelé.

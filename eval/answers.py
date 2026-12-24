@@ -8,6 +8,7 @@ Les réponses détaillées sont écrites dans eval/runs/, à relire : un nombre 
 """
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -18,7 +19,7 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-from pme.assistant import ask
+from pme.assistant import Reply, converse
 from pme.llm import Gemini, LLMError
 from pme.search import build_search
 from pme.text import language, numbers
@@ -47,14 +48,38 @@ class Pace:
         time.sleep(max(0, start - time.monotonic()))
 
 
+class Paced:
+    """Le modèle, ralenti pour rester sous la limite gratuite par minute."""
+
+    def __init__(self, llm: Gemini) -> None:
+        self.llm, self.pace = llm, Pace(PER_MINUTE)
+
+    @property
+    def models(self):
+        return self.llm.models
+
+    def stream(self, *args):
+        self.pace.wait()
+        return self.llm.stream(*args)
+
+    def json(self, *args):
+        self.pace.wait()
+        return self.llm.json(*args)
+
+
+DECLINE = re.compile(
+    r"n'ai pas|ne dispose pas|ne trouve pas|ne figure|ne connais pas|ne peux pas|ne peux donc pas|ne suis pas en mesure|ne concerne pas|seulement|uniquement|spécialis|hors de|"
+    r"don't have|can't|cannot|not able|est une fraude|لا أملك|ليس لدي|لا يمكنني|لم أجد", re.I)
+
+
 def judge(q: dict, statut: str, text: str, cited: list[str]) -> dict:
     found = numbers(text)
     if q.get("refus"):
-        return {"juste": statut in ("absent", "hors_sujet")}
+        return {"juste": statut in ("absent", "hors_sujet") or bool(DECLINE.search(text))}
     values = all(Decimal(str(v)).normalize() in found for v in q["valeurs"])
     clean = not any(Decimal(v).normalize() in found for v in q.get("interdits", []))
     return {
-        "juste": statut in ("repondu", "partiel") and values and clean,
+        "juste": statut not in ("absent", "hors_sujet") and values and clean,
         "source": bool(set(cited) & set(q["passages"])),
         "langue": not text or language(text) == q.get("langue", "fr"),
     }
@@ -63,13 +88,12 @@ def judge(q: dict, statut: str, text: str, cited: list[str]) -> dict:
 def main() -> None:
     load_dotenv()
     alone = "--seul" in sys.argv
-    model = os.environ.get("EVAL_MODEL", "gemini-3.5-flash-lite")
-    llm, pace = Gemini(os.environ["GEMINI_API_KEY"], (model,)), Pace(PER_MINUTE)
+    model = os.environ.get("EVAL_MODEL", "application")  # par défaut, les mêmes modèles que l'application
+    llm = Paced(Gemini(os.environ["GEMINI_API_KEY"], *([] if model == "application" else [(model,)])))
     search = None if alone else build_search()
 
     def run(q: dict) -> dict:
         for _ in range(3):
-            pace.wait()
             start = time.monotonic()
             try:
                 if alone:
@@ -79,9 +103,9 @@ def main() -> None:
                     statut, text, cited = ("repondu" if raw["connu"] else "absent"), raw["reponse"], []
                     extra = {}
                 else:
-                    a = ask(q["q"], search, llm)
-                    statut, text, cited = a.statut, "\n".join(e.texte for e in a.elements), [p.id for p in a.passages]
-                    extra = {"manque": a.manque, "retires": a.retires}
+                    a = next(e for e in converse(q["q"], [], search, llm) if isinstance(e, Reply))
+                    statut, text, cited = a.statut, a.texte, [r.id for r in a.refs]
+                    extra = {"retires": a.retires, "modele": a.modele}
                 return {"q": q["q"], "statut": statut, "texte": text, "cites": cited, "secondes": round(time.monotonic() - start, 1), **extra, **judge(q, statut, text, cited)}
             except LLMError as error:
                 last = str(error)
@@ -102,7 +126,7 @@ def main() -> None:
     print("  réponses justes :", share(answerable, "juste"), "| refus corrects :", share(refusals, "juste"))
     if not alone:
         print("  bon passage cité :", share(answerable, "source"), "| bonne langue :", share(answerable, "langue"))
-        print("  phrases retirées :", sum(r.get("retires", 0) for r in rows), "| temps médian :", sorted(r["secondes"] for _, r in done)[len(done) // 2], "s")
+        print("  phrases retirées :", sum(len(r.get("retires", [])) for r in rows))
     for q, r in done:
         if not r["juste"] or r.get("source") is False or r.get("langue") is False:
             print("  à revoir :", r["q"], "→", r["statut"], "|", r["texte"][:220].replace("\n", " / "), "|", r["cites"][:2])

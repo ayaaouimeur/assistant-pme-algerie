@@ -29,6 +29,18 @@ sources:
   angem-financement: {organisme: ANGEM, titre: "Services financiers", officiel: true, url: "https://www.angem.dz/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a%d8%a9/"}
   angem-accueil: {organisme: ANGEM, titre: "Parcours d'un demandeur de micro-crédit", officiel: true, url: "https://www.angem.dz/fr/"}
   cnas-employeurs: {organisme: CNAS, titre: "Employeurs", page: 2025-04-29, officiel: true, url: "https://cnas.dz/%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d8%ae%d8%af%d9%85%d9%8a%d9%86/"}
+  casnos-affiliation: {organisme: CASNOS, titre: "Affiliation", officiel: true, url: "https://casnos.dz/affiliation"}
+  casnos-cotisations: {organisme: CASNOS, titre: "Cotisations", officiel: true, url: "https://casnos.dz/cotisations"}
+  casnos-radiation: {organisme: CASNOS, titre: "Radiation", officiel: true, url: "https://casnos.dz/radiation"}
+  casnos-faq: {organisme: CASNOS, titre: "Questions fréquentes", officiel: true, url: "https://casnos.dz/faq"}
+  anae-inscription: {organisme: Agence nationale de l'auto-entrepreneur, titre: "Inscription en ligne", officiel: true, url: "https://anae.dz/user/ae/register"}
+  anae-activites: {organisme: Agence nationale de l'auto-entrepreneur, titre: "Liste des activités", officiel: true, url: "https://activities.anae.dz/"}
+  dgi-faq: {organisme: Direction générale des impôts, titre: "Questions fréquentes des professionnels", officiel: true, url: "https://www.mfdgi.gov.dz/fr/professionnels/faq-professionnels"}
+  dgi-nif: {organisme: Direction générale des impôts, titre: "Obtenir son NIF en ligne", officiel: true, url: "https://nifenligne.mf.gov.dz/DIDindexProcedure.asp"}
+  nesda-inscription: {organisme: NESDA (ex-ANSEJ), titre: "Inscription en ligne", officiel: true, url: "https://www.nesda.dz/Home/InscriptionDispositif"}
+  inapi-marque: {organisme: INAPI, titre: "Déposer une marque", officiel: true, url: "https://inapi.dz/markFilingInfo"}
+  inapi-tarifs: {organisme: INAPI, titre: "Taxes relatives aux marques", officiel: true, url: "https://inapi.dz/markTaxes"}
+  commerce-ecommerce: {organisme: Ministère du Commerce, titre: "Loi 18-05 sur le commerce électronique (dépêche APS)", page: 2018-06-10, officiel: true, url: "https://commerce.gov.dz/fr/actualites/la-loi-relative-au-commerce-electronique-fixant-les-regles-generales-du-commerce-electronique-des-biens-et-des-services"}
   anae: {organisme: Agence nationale de l'auto-entrepreneur, titre: "Éligibilité et carte d'auto-entrepreneur", officiel: true, url: "https://anae.dz/fr/"}
   startup-label: {organisme: Portail national des start-up, titre: "Label start-up", officiel: true, url: "https://www.startup.dz/pour-les-startups/"}
   startup-projet: {organisme: Portail national des start-up, titre: "Label projet innovant", officiel: true, url: "https://startup.dz/label-projet"}

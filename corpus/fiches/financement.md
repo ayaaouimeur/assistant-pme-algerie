@@ -18,6 +18,10 @@ Sources : nesda-financement
 Une formation à l'entrepreneuriat dans un centre de développement de l'entrepreneuriat (CDE) est obligatoire avant de recevoir les aides. L'inscription à l'ANEM n'est pas exigée. Le projet peut être créé dans une autre wilaya que la sienne, avec un justificatif de présence, et sans lien obligatoire avec son diplôme. Presque tous les secteurs sont acceptés. L'agence n'annonce pas de délai fixe pour l'étude du dossier. Les pages consultées du site de la NESDA n'indiquent pas de limite d'âge : il faut poser la question à l'agence.
 Sources : nesda-accueil
 
+## S'inscrire à la NESDA en ligne
+L'inscription se fait en ligne sur la plateforme de la NESDA, myproject.nesda.dz, pour créer une petite entreprise ou en agrandir une. La création s'adresse aux porteurs de projet formés dans un centre de développement de l'entrepreneuriat (CDE), universitaires ou diplômés de la formation professionnelle. L'agrandissement est ouvert aux anciens bénéficiaires de la NESDA, de l'ANGEM ou de la CNAC, aux agriculteurs, aux artisans et aux titulaires d'un registre du commerce ou d'un agrément.
+Sources : nesda-inscription
+
 ## Prêts supplémentaires de la NESDA
 La NESDA peut ajouter un prêt sans intérêts de 500 000 DA pour louer un local, si le projet demande un financement bancaire à la création et si l'activité est sédentaire. Elle peut aussi accorder, à titre exceptionnel, un prêt d'exploitation sans intérêts de 1 000 000 DA.
 Sources : nesda-financement
@@ -27,11 +31,11 @@ Pendant la réalisation du projet : franchise de TVA sur les équipements, droit
 Sources : dgi-emploi, nesda-avantages
 
 ## Micro-crédit ANGEM pour acheter des matières premières
-L'ANGEM accorde un prêt sans intérêts pour acheter des matières premières : jusqu'à 100 000 DA, ou 250 000 DA dans les wilayas du Sud. Aucun apport personnel n'est demandé. Le remboursement s'étale sur 36 mois pour 100 000 DA et sur 54 mois pour 250 000 DA.
+L'ANGEM accorde un prêt sans intérêts pour acheter des matières premières : jusqu'à 100 000 DA, ou 250 000 DA dans les wilayas du Sud. Il ne finance ni machine ni équipement : pour cela, il faut le micro-crédit ANGEM de création d'activité, jusqu'à 1 000 000 DA. Aucun apport personnel n'est demandé. Le remboursement s'étale sur 36 mois pour 100 000 DA et sur 54 mois pour 250 000 DA.
 Sources : angem-financement
 
 ## Micro-crédit ANGEM pour créer une activité
-Pour créer une activité, l'ANGEM finance des projets jusqu'à 1 000 000 DA : 1 % d'apport personnel, 29 % de prêt de l'ANGEM et 70 % de crédit bancaire aux intérêts pris en charge à 100 %. Le remboursement du crédit bancaire peut aller jusqu'à huit ans, avec un différé de trois ans.
+Pour acheter une machine, du petit matériel, des matières premières et payer les frais de démarrage, l'ANGEM finance des projets jusqu'à 1 000 000 DA : 1 % d'apport personnel, 29 % de prêt de l'ANGEM et 70 % de crédit bancaire aux intérêts pris en charge à 100 %. Le remboursement du crédit bancaire peut aller jusqu'à huit ans, avec un différé de trois ans.
 Sources : angem-financement
 
 ## Conditions et parcours du micro-crédit ANGEM

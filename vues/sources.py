@@ -5,16 +5,19 @@ import json
 
 import streamlit as st
 
-from pme.corpus import ROOT, consulted_on, load_passages, load_sources
+from pme.corpus import ROOT, consulted_on, load_passages, load_sites, load_sources
+from pme.outils import activites
 from vues.commun import REPO, plain
 
 passages, sources = load_passages(), load_sources()
 official = sum(s.officiel for s in sources.values())
+count = f"{len(activites()):,}".replace(",", "\u202f")
 
 st.title("Sources et limites")
 st.markdown(
     f"L'assistant répond à partir de {len(passages)} passages rédigés pour ce projet d'après {len(sources)} pages, "
-    f"dont {official} officielles, lues le {consulted_on():%d/%m/%Y}."
+    f"dont {official} officielles, lues le {consulted_on():%d/%m/%Y}. Il s'appuie aussi sur {len(load_sites())} adresses "
+    f"officielles et sur la liste des {count} activités d'auto-entrepreneur."
 )
 
 results = ROOT / "eval" / "results.json"
@@ -29,19 +32,23 @@ if results.exists():
 
 st.header("Comment une réponse est vérifiée")
 st.markdown(
-    "1. La recherche trouve les passages les plus proches de la question, par les mots et par le sens.\n"
-    "2. Le modèle rédige une réponse et doit citer un passage pour chaque phrase.\n"
-    "3. Un programme contrôle ensuite chaque phrase. Si la citation n'existe pas, ou si un nombre ne figure pas dans "
-    "les passages cités, la phrase est retirée."
+    "1. L'assistant relit votre conversation, puis cherche les passages les plus proches de votre message, par les mots et par le sens.\n"
+    "2. Pour un montant, il utilise un calculateur du projet. Il ne calcule jamais lui-même.\n"
+    "3. Un programme contrôle chaque phrase avant de l'afficher. Un nombre absent des preuves ou une adresse absente de l'annuaire "
+    "officiel fait retirer la phrase.\n"
+    "4. S'il ne trouve pas l'information, l'assistant le dit et indique l'organisme à contacter."
 )
 
 st.header("Limites")
 st.markdown(
     "- Les règles changent. La loi de finances 2027 a été signée le 20 décembre 2026 et n'est pas encore intégrée.\n"
-    "- Le contrôle porte sur les citations et les nombres. Il ne voit pas un vrai nombre attribué à la mauvaise situation : lisez le passage cité avant de décider.\n"
+    "- Le contrôle porte sur les nombres et les liens. Il ne voit pas un vrai nombre attribué à la mauvaise situation, ni une phrase sans nombre mal comprise : lisez la source avant de décider.\n"
     "- Certaines pages officielles se contredisent. L'assistant le signale quand il le sait.\n"
     "- Les cas particuliers demandent l'avis d'un notaire, d'un comptable ou de l'administration."
 )
+
+st.header("Sites officiels")
+st.markdown("Les seules adresses que l'assistant a le droit de donner.\n\n" + "\n".join(f"- [{plain(s.nom)}]({s.url}) : {plain(s.usage)}" for s in load_sites()))
 
 st.header("Toutes les sources")
 groups: dict[str, list] = {}

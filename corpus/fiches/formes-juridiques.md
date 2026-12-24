@@ -35,5 +35,5 @@ La SAS française n'existe pas sous ce nom en Algérie. La forme équivalente es
 Sources : radio-spas
 
 ## Droits d'enregistrement à la création d'une société
-L'acte de création d'une société est soumis à un droit de 0,5 % du montant des apports, avec un minimum de 1 000 DA. Pour une société par actions, ce droit est compris entre 10 000 DA et 300 000 DA. Les sociétés créées avec l'aide de l'ANADE (NESDA), de l'ANGEM ou de la CNAC en sont exonérées.
+L'État prend un droit de 0,5 % sur le capital apporté à la création d'une société (SARL, EURL, SNC) : c'est le droit d'enregistrement, calculé sur le montant des apports, avec un minimum de 1 000 DA. Pour une société par actions, ce droit est compris entre 10 000 DA et 300 000 DA. Les sociétés créées avec l'aide de l'ANADE (NESDA), de l'ANGEM ou de la CNAC en sont exonérées.
 Sources : dgi-enregistrement, dgi-emploi

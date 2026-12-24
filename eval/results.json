@@ -1,9 +1,9 @@
 {
- "resume": "Après les derniers réglages, 28 questions nouvelles ont été posées une seule fois, le 24 décembre 2026. Le même modèle a aussi répondu sans les documents, pour comparer.",
+ "resume": "12 conversations nouvelles, soit 32 messages, ont été posées une seule fois le 24 décembre 2026. Chaque réponse a ensuite été relue et comparée aux documents.",
  "chiffres": {
-  "Bon chiffre donné": "16 sur 16",
-  "Même modèle, sans documents": "6 sur 16",
-  "Questions pièges refusées": "6 sur 6"
+  "Réponses justes à la relecture": "26 sur 32",
+  "Contrôle automatique": "31 sur 32",
+  "Questions pièges refusées": "5 sur 6"
  },
- "note": "Le test vérifie que le chiffre attendu, tiré des documents, figure dans la réponse. Il est petit et ne garantit pas l'absence d'erreur. Toutes les réponses sont publiées sur GitHub, dans eval/reponses_finales.json."
+ "note": "Les questions pièges viennent d'un second test, avec 28 questions isolées. Les erreurs relevées ont été corrigées après ces tests. Ils sont petits et ne garantissent pas l'absence d'erreur. Toutes les réponses sont publiées sur GitHub, dans le dossier eval."
 }

@@ -11,7 +11,7 @@ Le label « projet innovant » s'adresse aux porteurs de projet qui n'ont pas en
 Sources : startup-label, startup-projet
 
 ## Exonérations fiscales des start-up et incubateurs
-Une entreprise labellisée start-up est exonérée d'IBS ou d'IFU pendant quatre ans à partir de l'obtention du label, et deux ans de plus si le label est renouvelé (article 100 de la loi de finances 2026). Un incubateur labellisé est exonéré deux ans, renouvelables.
+L'avantage fiscal du label : une entreprise labellisée start-up est exonérée d'IBS ou d'IFU, selon son régime, pendant quatre ans à partir de l'obtention du label, et deux ans de plus si le label est renouvelé (article 100 de la loi de finances 2026). Un incubateur labellisé est exonéré deux ans, renouvelables.
 Sources : dgi-ifu, dgi-ibs
 
 ## Algerian Startup Fund (ASF)

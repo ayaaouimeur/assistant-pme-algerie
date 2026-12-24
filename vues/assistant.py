@@ -1,122 +1,271 @@
-"""Page principale : poser une question, lire une réponse sourcée."""
+"""Page principale : la conversation."""
 from __future__ import annotations
+
+import logging
+import re
+import time
+from datetime import date
 
 import streamlit as st
 
-from pme.assistant import Answer, ask
+from pme.assistant import Line, Reply, Step, converse
+from pme.controle import Ref
+from pme.corpus import load_sites
 from pme.llm import Gemini, LLMError, QuotaError
-from pme.text import language
-from vues.commun import passage_index, plain, search_engine, secret, source_links
+from pme.text import keywords
+from vues.commun import VERSION, notice, passage_index, plain, search_engine, secret, source_lines, tidy
 
-MAX_QUESTIONS = 15  # par visite, pour partager l'offre gratuite entre les visiteurs
+log = logging.getLogger(__name__)
+MAX_MESSAGES = 40  # par visite, pour partager l'offre gratuite entre les visiteurs
 EXEMPLES = [
-    "Je suis graphiste indépendante : combien d'impôt vais-je payer ?",
-    "Quel capital faut-il pour créer une SARL ?",
-    "Je suis sans emploi : comment financer un projet de 6 millions de dinars ?",
-    "Dois-je encore payer la TAP ?",
-    "كيف أحصل على بطاقة المقاول الذاتي؟",
+    (":material/rocket_launch:", "Je suis graphiste. Par où commencer pour travailler à mon compte ?"),
+    (":material/calculate:", "Je vends pour 3 millions de dinars par an. Combien d'impôt ?"),
+    (":material/account_balance:", "Je suis sans emploi. Comment financer un projet de 6 millions de dinars ?"),
+    (":material/link:", "كيف أحصل على بطاقة المقاول الذاتي؟"),
 ]
+MOTS = {
+    "fr": {"sources": "Sources", "conseil": "Conseil général, sans source officielle.", "retire": "J'ai retiré ce que je ne pouvais pas prouver.", "cherche": "Je cherche dans les documents", "stop": "Réponse interrompue.", "message": "Votre message…"},
+    "en": {"sources": "Sources", "conseil": "General advice, not from an official source.", "retire": "I removed what I couldn't prove.", "cherche": "Searching the documents", "stop": "Answer stopped.", "message": "Your message…"},
+    "ar": {"sources": "المصادر", "conseil": "نصيحة عامة، ليست من مصدر رسمي.", "retire": "حذفت ما لم أستطع إثباته.", "cherche": "أبحث في الوثائق", "stop": "توقفت الإجابة.", "message": "رسالتك…"},
+}
+state = st.session_state
+state.setdefault("chats", [[]])
+state.setdefault("current", 0)
+state.setdefault("pending", None)
+state.setdefault("draft", None)
+search_engine(wait=False)  # commence à se préparer pendant que la personne lit la page
 
 
-@st.cache_data(ttl=86_400, max_entries=500, show_spinner=False)
-def cached_answer(question: str, previous: str) -> Answer:
-    """Une même question ne consomme l'offre gratuite qu'une fois par jour."""
-    return ask(question, search_engine(), Gemini(secret("GEMINI_API_KEY")), previous)
+@st.cache_resource(max_entries=1)
+def first_answers(version: int) -> dict:
+    """Réponses aux premières questions du jour : une question déjà posée ne consomme pas l'offre gratuite."""
+    return {}
 
 
-def reply(question: str, previous: str) -> dict:
-    """Réponse rédigée ou, si le modèle est indisponible, les passages trouvés."""
-    if secret("GEMINI_API_KEY"):
+@st.cache_resource(max_entries=2)
+def model(key: str, version: int) -> Gemini:
+    return Gemini(key)
+
+
+def written(turn) -> bool:
+    """Réponse rédigée, par opposition au dictionnaire de secours. Ne dépend pas de la classe : une mise à jour en ligne la recharge."""
+    return not isinstance(turn, dict)
+
+
+def script(text: str) -> str:
+    """Sens d'écriture : « ar » de droite à gauche, « fr » sinon."""
+    return "ar" if re.search("[\u0600-\u06ff]", text) else "fr"
+
+
+# ---------------------------------------------------------------- affichage
+
+def rich(text: str, refs: list[Ref]) -> str:
+    """Garde le gras, les listes et les liens contrôlés ; le reste s'affiche tel quel. [1] devient un lien vers la source."""
+    text = re.sub(r"([\\`<$~|])", r"\\\1", text)
+    text = re.sub(r":(?=[\w-]+[:\[])", r"\\:", text)
+
+    def chip(match: re.Match) -> str:
+        n = int(match.group(1))
+        ref = refs[n - 1]
+        name = (ref.titre if ref.kind != "passage" else f"{ref.sources[0].organisme}, {ref.titre}").replace('"', "'")
+        return f'[{n}]({ref.sources[0].url} "Source {n} : {name}")'
+
+    return re.sub(r"\[(\d+)\](?!\()", chip, text)
+
+
+def show_question(text: str, langue: str, n: str) -> None:
+    with st.container(key=f"question-{langue}-{n}"):
+        st.markdown(plain(tidy(text)), width="content")
+
+
+def show_sources(refs: list[Ref], langue: str) -> None:
+    if not refs:
+        return
+    icon = ":material/calculate:" if refs[0].kind == "calcul" else ":material/description:"
+    with st.expander(f"{MOTS[langue]['sources']} ({len(refs)})", icon=icon):
+        for n, ref in enumerate(refs, 1):
+            body = "  \n".join(plain(line) for line in ref.texte.splitlines()[1:])
+            st.markdown(f"**{n}. {plain(ref.titre)}**\n\n{body}\n\n{source_lines(ref.sources)}")
+
+
+def show_reply(reply: Reply, n: str, last: bool) -> None:
+    if not reply.texte and not last:
+        return  # la personne a écrit la suite avant la réponse, qui portera sur les deux messages
+    words = MOTS[reply.langue]
+    with st.container(key=f"reponse-{reply.langue}-{n}"):
+        st.markdown(rich(reply.texte, reply.refs))
+        if reply.statut == "conseil" and len(reply.texte) > 160:
+            st.caption(words["conseil"])
+        if reply.statut == "interrompue":
+            st.caption(words["stop"])
+        if reply.retires:
+            st.caption(words["retire"])
+        show_sources(reply.refs, reply.langue)
+
+
+def show_fallback(turn: dict) -> None:
+    """Sans modèle disponible : les passages et les sites qui correspondent, plutôt qu'une page vide."""
+    st.info(turn["note"], icon=":material/info:")
+    for site in turn["sites"]:
+        short = re.sub(r"^https?://(www\.)?|/$", "", site.url)
+        st.markdown(f"**{plain(site.nom)}** : [{short}]({site.url})  \n{plain(site.usage)}")
+    for i in turn["ids"]:
+        p = passage_index()[i]
+        with st.expander(p.titre, icon=":material/description:"):
+            st.markdown(f"{plain(p.texte)}\n\n{source_lines(p.sources)}")
+
+
+# ---------------------------------------------------------------- réponse
+
+def fallback(question: str, note: str) -> dict:
+    wanted = set(keywords(question, expand=True)) - set(keywords("site lien adresse officiel web internet"))
+    scored = [(len(wanted & set(keywords(f"{s.nom} {s.usage}"))), s) for s in load_sites()]
+    best = max((n for n, _ in scored), default=0)
+    sites = [s for n, s in scored if n and n == best][:2] if re.search(r"\b(site|lien|adresse|link|website|inscri\w+)\b|موقع|رابط", question, re.I) else []
+    return {"question": question, "note": note, "sites": sites, "ids": [h.passage.id for h in search_engine()(question, 3)]}
+
+
+def answer(question: str, history: list[Reply]) -> Reply | dict:
+    """Affiche la réponse au fur et à mesure, ligne contrôlée par ligne contrôlée."""
+    if not (key := secret("GEMINI_API_KEY")):
+        return fallback(question, "La rédaction des réponses n'est pas activée ici. Voici ce que j'ai trouvé dans les documents.")
+    memo, memo_key = first_answers(VERSION), (date.today(), question.strip().lower())
+    if not history and memo_key in memo:
+        return memo[memo_key]
+    state.draft = Reply(question, statut="interrompue")
+    langue = script(question)
+    with st.container(key=f"reponse-{langue}-en-cours"):
+        area = st.empty()
+        area.html(f'<div class="etape" role="status">{MOTS[langue]["cherche"]}</div>')
+        shown = ""
         try:
-            return {"answer": cached_answer(question.strip(), previous), "note": ""}
+            for event in converse(question, history, search_engine(), model(key, VERSION)):
+                if isinstance(event, Step) and not shown:
+                    area.html(f'<div class="etape" role="status">{event.text.replace("&", "&amp;").replace("<", "&lt;")}</div>')
+                elif isinstance(event, Line):
+                    state.draft.texte += event.text
+                    # Pendant l'écriture, les numéros de source sont masqués : ils deviennent des liens à la fin.
+                    for piece in re.findall(r"\s*\[[^\]]*\]\([^)]*\)\S*|\s*\S+", rich(re.sub(r"\s?\[\d+\](?!\()", "", event.text), [])):
+                        shown += piece
+                        area.markdown(shown)
+                        time.sleep(0.012)
+                elif isinstance(event, Reply):
+                    reply = event
         except QuotaError:
-            note = "La limite gratuite est atteinte pour le moment. Voici les passages qui correspondent à votre question."
+            area.empty()
+            return fallback(question, "La limite gratuite est atteinte pour le moment. Réessayez dans une minute. En attendant, voici ce que j'ai trouvé dans les documents.")
         except LLMError as error:
-            note = f"{error} Voici les passages qui correspondent à votre question."
-    else:
-        note = "La rédaction des réponses n'est pas activée ici. Voici les passages qui correspondent à votre question."
-    return {"answer": None, "note": note, "ids": [h.passage.id for h in search_engine()(question, 3, previous)]}
+            area.empty()
+            return fallback(question, f"{error} Voici ce que j'ai trouvé dans les documents.")
+        except Exception:  # noqa: BLE001 - une panne imprévue ne doit jamais laisser la personne sans réponse
+            log.exception("Réponse impossible")
+            area.empty()
+            return fallback(question, "Je n'ai pas pu rédiger de réponse cette fois. Réessayez. En attendant, voici ce que j'ai trouvé dans les documents.")
+    if not history and reply.statut in ("documents", "conversation"):
+        if len(memo) > 300:
+            memo.clear()
+        memo[memo_key] = reply
+    return reply
 
 
-def show_passages(ids: list[str], numbered: bool) -> None:
-    index = passage_index()
-    for n, i in enumerate(ids, 1):
-        p = index[i]
-        with st.expander(f"{f'{n}. ' if numbered else ''}{p.titre}", icon=":material/description:"):
-            st.markdown(f"{plain(p.texte)}\n\n{source_links(p)}")
+# ---------------------------------------------------------------- page
+
+turns = state.chats[state.current]
+if state.draft is not None:  # la personne a arrêté la réponse précédente
+    turns.append(state.draft)
+    state.draft = None
 
 
-def show(turn: dict, n: int) -> None:
-    question, answer = turn["question"], turn["answer"]
-    rtl = "arabe" if language(question) == "ar" else "texte"
-    with st.container(key=f"question-{rtl}-{n}"), st.container(key=f"{rtl}-q-{n}"):
-        st.markdown(plain(question))
-    if answer is None:
-        st.info(turn["note"], icon=":material/info:")
-        show_passages(turn["ids"], numbered=False)
-        return
-    if answer.statut == "hors_sujet":
-        st.info(
-            "Je réponds seulement aux questions sur la création et la gestion d'une petite entreprise en Algérie.",
-            icon=":material/info:",
+def title(chat: list) -> str:
+    first = chat[0].question if written(chat[0]) else chat[0]["question"]
+    return first if len(first) <= 34 else first[:33].rstrip() + "…"
+
+
+def transcript(chat: list) -> str:
+    out = []
+    for t in chat:
+        if written(t):
+            links = "\n".join(f"[{i}] {r.titre} : {r.sources[0].url}" for i, r in enumerate(t.refs, 1))
+            out.append(f"Vous : {t.question}\n\nAssistant : {t.texte.replace('**', '')}" + (f"\n\nSources\n{links}" if links else ""))
+    return "\n\n---\n\n".join(out) + f"\n\n{notice()}\n"
+
+
+with st.sidebar:
+    if st.button("Nouvelle conversation", icon=":material/edit_square:", width="stretch", disabled=not turns):
+        if state.chats[-1]:
+            state.chats.append([])
+        state.current = len(state.chats) - 1
+        st.rerun()
+    past = [i for i, chat in enumerate(state.chats) if chat]
+    if past:
+        with st.container(key="conversations", gap="xxsmall"):
+            for i in reversed(past):
+                if st.button(plain(title(state.chats[i])), key=f"chat-{i}", type="tertiary", width="stretch", disabled=i == state.current):
+                    state.current = i
+                    st.rerun()
+    if any(written(t) for t in turns):
+        st.download_button("Télécharger la conversation", transcript(turns), "conversation-pme.txt", icon=":material/download:", width="stretch")
+    st.caption(f"{notice()} Vos conversations disparaissent quand vous fermez la page.")
+
+count = sum(len(chat) for chat in state.chats)
+full = count >= MAX_MESSAGES
+spoken = turns[-1].langue if turns and written(turns[-1]) else script(state.pending or "")
+hint = "Posez votre question"
+if full:
+    hint = "Vous avez atteint la limite de cette visite."
+elif turns or state.pending:
+    hint = MOTS[spoken]["message"]
+
+# Des emplacements fixes : l'accueil et les propositions disparaissent dès qu'une question est envoyée.
+home, thread, following = st.empty(), st.container(), st.empty()
+typed = None
+
+if not turns and not state.pending:
+    with home.container(key="accueil"):
+        st.title("Parlons de votre entreprise")
+        st.markdown(
+            "Création, impôts, financement, CASNOS : je réponds d'après les pages officielles algériennes, "
+            "je fais les calculs et je vous donne les bons liens. Écrivez en français, en arabe ou en anglais."
         )
-        return
-    if answer.elements:
-        with st.container(key=f"{rtl}-r-{n}"):
-            for e in answer.elements:
-                st.markdown(f"{plain(e.texte)} :small[:primary[{' '.join(f'({r})' for r in e.refs)}]]")
-    if answer.statut in ("absent", "partiel"):
-        lead = "Je n'ai pas trouvé la réponse dans mes documents." if answer.statut == "absent" else "À savoir :"
-        rest = answer.manque or ("Contactez l'administration concernée." if answer.statut == "absent" else "")
-        if answer.statut == "absent" or rest:
-            st.warning(f"{lead} {plain(rest)}", icon=":material/help:")
-    if answer.retires:
-        st.caption("Une partie de la réponse a été retirée : sa preuve ne se trouvait pas dans les documents cités.")
-    if answer.passages:
-        st.markdown("**Passages cités**")
-        show_passages([p.id for p in answer.passages], numbered=True)
+        typed = st.chat_input(hint, max_chars=600, disabled=full, key="premier")
+        with st.container(key="exemples"):
+            columns = st.columns(2, gap="small")
+            for i, (icon, example) in enumerate(EXEMPLES):
+                if columns[i % 2].button(tidy(example), icon=icon, key=f"exemple-{i}", width="stretch", disabled=full):
+                    typed = example
+        st.caption(
+            "N'écrivez pas d'information personnelle : vos messages sont envoyés à Google Gemini, "
+            "dont l'offre gratuite peut utiliser les textes reçus pour améliorer ses produits."
+        )
+else:
+    home.empty()
+    typed = st.chat_input(hint, max_chars=600, disabled=full, key="message", submit_mode="stop")
 
+with thread:
+    for n, turn in enumerate(turns):
+        if written(turn):
+            show_question(turn.question, script(turn.question), str(n))
+            show_reply(turn, str(n), n + 1 == len(turns) and not state.pending)
+        else:
+            show_question(turn["question"], script(turn["question"]), str(n))
+            show_fallback(turn)
+    if state.pending:
+        following.empty()
+        question, state.pending = state.pending, None
+        show_question(question, script(question), "en-cours")
+        result = answer(question, [t for t in turns if written(t)])
+        state.draft = None
+        turns.append(result)
+        st.rerun()
 
-st.title("Créer et gérer une petite entreprise en Algérie")
-st.markdown(
-    "Posez votre question en français, en arabe ou en anglais. Chaque réponse cite ses sources, "
-    "et dit clairement quand elle ne sait pas."
-)
+if turns and written(turns[-1]) and turns[-1].suite and not full:
+    last = turns[-1]
+    with following.container(key=f"suite-{last.langue}-{len(turns)}", horizontal=True, gap="small"):
+        for i, suggestion in enumerate(last.suite):
+            if st.button(plain(tidy(suggestion)), key=f"suite-{state.current}-{len(turns)}-{i}"):
+                typed = suggestion
 
-turns = st.session_state.setdefault("turns", [])
-remaining = MAX_QUESTIONS - len(turns)
-
-# La zone de saisie est placée dans un conteneur : la page s'ouvre en haut, et non défilée jusqu'en bas.
-with st.container():
-    typed = st.chat_input(
-        ("Une autre question…" if turns else "Votre question…") if remaining > 0 else "Vous avez atteint la limite de cette visite.",
-        max_chars=400,
-        disabled=remaining <= 0,
-    )
-    st.caption(
-        "N'écrivez pas d'information personnelle : votre question est envoyée à Google Gemini, "
-        "dont l'offre gratuite peut utiliser les textes reçus pour améliorer ses produits."
-    )
-
-picked = None
-if not turns:
-    st.subheader("Exemples de questions")
-    with st.container(gap="small"):
-        for i, example in enumerate(EXEMPLES):
-            if st.button(example, key=f"exemple-{i}"):
-                picked = example
-
-if question := (typed or picked):
-    with st.spinner("Je cherche dans les documents…"):
-        previous = turns[-1]["question"] if turns else ""
-        turns.append({"question": question, **reply(question, previous)})
+if typed:
+    state.pending = typed
     st.rerun()
 
-# La réponse la plus récente s'affiche en premier, juste sous la zone de saisie.
-for n in reversed(range(len(turns))):
-    show(turns[n], n)
-    st.space("medium")
-
-if turns and st.button("Effacer la conversation", icon=":material/refresh:", type="tertiary"):
-    turns.clear()
-    st.rerun()
